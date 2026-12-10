@@ -1,2 +1,2 @@
 # MATH-233H-Final-Project
-Repository for the final project of MATH 233H, Multivariate Calculus.
+This is a repository for my final project of MATH 233H, Multivariable Calculus at UMass Amherst. In the app the user can vary one or two modes from $(m,n)$ between $1$ and $8$, the amplitudes of the modes, and the wave speed. The user can select a 3D perspective, a 2D view from above, and a graph of a probed point's displacement vs. time. The interface is fairly self-explanatory. View the web app [here](https://augustkoskinen.github.io/MATH-233H-Final-Project/).

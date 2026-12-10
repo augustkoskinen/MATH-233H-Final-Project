@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101312">
-  <title>Membrane Lab — Modes, waves & beats</title>
+  <title>Vibrating Membrane Explorer — Modes, waves & beats</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,18 +12,15 @@
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">∿</div>
-        <div><div class="brand-name">Membrane Lab</div><div class="brand-sub">MATH 233H · WAVE STUDIO</div></div>
+        <div><div class="brand-name">Vibrating Membrane Explorer</div><div class="brand-sub">MATH 233H · August Koskinen</div></div>
       </div>
-      <div class="top-meta"><span><i class="live-dot"></i>LIVE SIMULATION</span><span class="version">EXACT MODES · v1.0</span></div>
     </header>
 
     <section class="intro">
       <div>
-        <div class="eyebrow">A study in resonance</div>
         <h1>Waves in a square</h1>
-        <p>Explore standing-wave modes on a taut membrane. Combine harmonics and watch their patterns<br class="desktop-break"> interfere, drift, and beat against one another.</p>
+        <p>Explore standing waves on a membrane with a fixed boundary by combining<br class="desktop-break">and adjusting their modes, amplitudes, and wave speeds.</p>
       </div>
-      <div class="experiment-tag">FIXED BOUNDARY · 2D MEMBRANE</div>
     </section>
 
     <section class="workspace" aria-label="Membrane wave experiment">
@@ -38,20 +35,17 @@
         </div>
         <div class="stage">
           <canvas id="surface" aria-label="Animated 3D surface of membrane displacement"></canvas>
-          <div class="stage-overlay top-left" id="view-label">PERSPECTIVE · 3D</div>
-          <div class="stage-overlay domain-label" id="domain-label">XY DOMAIN · [0,1]²</div>
-          <div class="drag-hint" id="drag-hint">DRAG POINT · ELSE ROTATE</div>
-          <div class="stage-overlay bottom-left" id="stage-function-label">u(x, y, t)</div>
+          <div class="stage-overlay top-left" id="view-label">3D PERSPECTIVE OF (X,Y) ∈ [0,1]²</div>
           <div class="legend" id="surface-legend"><span class="nodal-key"></span><span>NODES</span><span>−</span><span class="legend-gradient"></span><span>+</span><span>DISPLACEMENT</span></div>
         </div>
         <div class="timebar">
           <div class="time-label">TIME · <span id="time-cycle-label">PERIOD</span><strong id="time-readout">0.000 / 1.414 s</strong></div>
           <input id="time-slider" type="range" min="0" max="1.414214" step="0.001414" value="0" aria-label="Time through one period">
           <div class="transport">
-            <button class="icon-button primary" id="play-button" type="button" aria-label="Play animation" title="Play">
+            <button class="icon-button primary" id="play-button" type="button" aria-pressed="true" aria-label="Play animation" title="Play">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M5 3.2c0-.5.55-.8.98-.54l7.1 4.3a1.2 1.2 0 0 1 0 2.08l-7.1 4.3A.64.64 0 0 1 5 12.8z"/></svg>
             </button>
-            <button class="icon-button" id="reset-button" type="button" aria-label="Reset animation" title="Reset">
+            <button class="icon-button" id="reset-button" type="button" aria-pressed="false" aria-label="Reset animation" title="Reset">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3.3 4.5V1.9a.6.6 0 0 1 1.2 0v.8a5.7 5.7 0 1 1-1 8.3.6.6 0 0 1 .9-.8 4.5 4.5 0 1 0 .9-6.7l1.2 1.2a.6.6 0 0 1-.4 1H3.9a.6.6 0 0 1-.6-.6z"/></svg>
             </button>
           </div>
@@ -61,15 +55,14 @@
       <aside class="controls-panel">
         <div class="controls-head">
           <div class="panel-heading"><span class="tiny-dot"></span> MODE CONTROLS</div>
-          <span class="control-kicker">01 — 02</span>
         </div>
         <div class="mode-switch" role="group" aria-label="Number of modes">
           <button type="button" class="active" data-count="1" aria-pressed="true">1 mode</button>
-          <button type="button" data-count="2" aria-pressed="false">2 modes · beats</button>
+          <button type="button" data-count="2" aria-pressed="false">2 modes</button>
         </div>
 
         <div class="mode-card first" data-mode="0">
-          <div class="mode-card-head"><div class="mode-name"><span class="mode-swatch"></span> Mode A</div><span class="mode-index">A₁</span></div>
+          <div class="mode-card-head"><div class="mode-name"><span class="mode-swatch"></span> Mode A</div></div>
           <div class="select-row">
             <label><span class="field-label"><span>m</span></span><span class="select-wrap"><select data-param="m" aria-label="Mode A x harmonic"></select></span></label>
             <label><span class="field-label"><span>n</span></span><span class="select-wrap"><select data-param="n" aria-label="Mode A y harmonic"></select></span></label>
@@ -85,7 +78,7 @@
         </div>
 
         <div class="mode-card second" data-mode="1" hidden>
-          <div class="mode-card-head"><div class="mode-name"><span class="mode-swatch"></span> Mode B</div><span class="mode-index">A₂</span></div>
+          <div class="mode-card-head"><div class="mode-name"><span class="mode-swatch"></span> Mode B</div></div>
           <div class="select-row">
             <label><span class="field-label"><span>m</span></span><span class="select-wrap"><select data-param="m" aria-label="Mode B x harmonic"></select></span></label>
             <label><span class="field-label"><span>n</span></span><span class="select-wrap"><select data-param="n" aria-label="Mode B y harmonic"></select></span></label>
@@ -106,7 +99,7 @@
         </div>
 
         <div class="physics">
-          <div class="physics-title"><strong>Membrane tension</strong><span>WAVE SPEED c</span></div>
+          <div class="physics-title"><strong>Membrane tension</strong><span>Wave speed c</span></div>
           <div class="speed-row">
             <input id="speed-slider" type="range" min="0.1" max="2" step="0.05" value="1" aria-label="Wave speed">
             <span class="speed-value" id="speed-value">1.00</span>
@@ -114,9 +107,9 @@
         </div>
 
         <div class="formula">
-          <div class="formula-label">Exact solution · domain [0,1]²</div>
+          <div class="formula-label">Standing wave on [0,1]²</div>
           <div class="formula-main" id="formula-main">
-            u(x,y,t) = A₁ sin(m₁πx) sin(n₁πy) cos(ω₁t)
+            u(x,y,t) = A sin(m₁πx) sin(n₁πy) cos(ω₁t)
           </div>
           <div class="formula-sub">&nbsp; ωᵢ = cπ√(mᵢ² + nᵢ²) &nbsp;</div>
         </div>

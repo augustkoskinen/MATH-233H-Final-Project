@@ -6,10 +6,7 @@
   const playButton = document.getElementById("play-button");
   const viewLabel = document.getElementById("view-label");
   const panelTitle = document.getElementById("panel-title");
-  const domainLabel = document.getElementById("domain-label");
-  const stageFunctionLabel = document.getElementById("stage-function-label");
   const surfaceLegend = document.getElementById("surface-legend");
-  const dragHint = document.getElementById("drag-hint");
   const probeForm = document.getElementById("probe-form");
   const probeQuery = document.getElementById("probe-query");
   const probeStatus = document.getElementById("probe-status");
@@ -19,14 +16,14 @@
     { m: 2, n: 1, amplitude: 0.65 }
   ];
   const colors = ["#c4f06a", "#76d8ce"];
-  const state = { time: 0, speed: 1, count: 1, view: "surface", yaw: -0.62, pitch: 0.94, probeX: 0.5, probeY: 0.5, windowDuration: 0, windowKind: "PERIOD", playing: false, lastFrame: 0, width: 0, height: 0, dpr: 1 };
+  const state = { time: 0, speed: 1, count: 1, view: "surface", yaw: 0.62, pitch: 0.94, probeX: 0.5, probeY: 0.5, windowDuration: 0, windowKind: "PERIOD", playing: false, lastFrame: 0, width: 0, height: 0, dpr: 1 };
   const GRID = 34;
   const NODAL_GRID = 96;
 
   const modeCards = [...document.querySelectorAll(".mode-card")];
   modeCards.forEach((card, index) => {
     card.querySelectorAll('select[data-param]').forEach((select) => {
-      for (let value = 1; value <= 12; value++) {
+      for (let value = 1; value <= 8; value++) {
         const option = document.createElement("option");
         option.value = value;
         option.textContent = value;
@@ -193,10 +190,12 @@
         depth: z
       };
     }
+    const projectedX = y;
+    const projectedY = x;
     const cosY = Math.cos(state.yaw), sinY = Math.sin(state.yaw);
     const cosP = Math.cos(state.pitch), sinP = Math.sin(state.pitch);
-    const px = (x - 0.5) * 2;
-    const py = (y - 0.5) * 2;
+    const px = (projectedX - 0.5) * 2;
+    const py = (projectedY - 0.5) * 2;
     const rx = px * cosY - py * sinY;
     const ry = px * sinY + py * cosY;
     const raised = z * 0.82;
@@ -416,9 +415,9 @@
       ctx.fillText(String(1 - fraction), left - 11, y);
     }
     ctx.stroke();
-    ctx.fillText("x", left + size / 2, bottom + 29);
+    ctx.fillText("x", left + size / 2, bottom + 13);
     ctx.save();
-    ctx.translate(left - 29, top + size / 2);
+    ctx.translate(left - 13, top + size / 2);
     ctx.rotate(-Math.PI / 2);
     ctx.fillText("y", 0, 0);
     ctx.restore();
@@ -535,8 +534,8 @@
 
     const origin = project(0, 0, 0);
     const axes = [
-      { label: "x", end: project(1, 0, 0), color: "#c4f06a", dx: 9, dy: 2 },
-      { label: "y", end: project(0, 1, 0), color: "#76d8ce", dx: -8, dy: 2 },
+      { label: "x", end: project(1, 0, 0), color: "#76d8ce", dx: 9, dy: 2 },
+      { label: "y", end: project(0, 1, 0), color: "#c4f06a", dx: -8, dy: 2 },
       { label: "z", end: project(0, 0, 1.05), color: "#f0a66c", dx: 0, dy: -10 }
     ];
     axes.forEach(({ label, end, color, dx, dy }) => {
@@ -669,15 +668,13 @@
     ctx.fillStyle = "#b8c2b9";
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
-    ctx.fillText(`u(${state.probeX.toFixed(2)}, ${state.probeY.toFixed(2)}, t)`, left, top - 19);
     ctx.textAlign = "right";
-    ctx.fillText(`0 ≤ t ≤ ${duration.toFixed(3)} s`, left + plotWidth, top - 19);
     ctx.textAlign = "center";
     ctx.fillStyle = "#9ca69d";
     ctx.fillText("Time (s)", left + plotWidth / 2, plotBottom + 36);
     ctx.translate(18, top + plotHeight / 2);
     ctx.rotate(-Math.PI / 2);
-    ctx.fillText("Height u", 0, 0);
+    ctx.fillText("Displacement u", 0, 0);
     ctx.restore();
   }
 
@@ -745,13 +742,11 @@
       });
       const historyView = state.view === "history";
       viewLabel.textContent = historyView
-        ? "PROBE HEIGHT · TIME"
-        : state.view === "top" ? "PLAN VIEW · TOP" : "PERSPECTIVE · 3D";
-      panelTitle.textContent = historyView ? "PROBE DISPLACEMENT HISTORY" : "MEMBRANE DISPLACEMENT";
-      domainLabel.hidden = historyView;
-      stageFunctionLabel.hidden = historyView;
+        ? "GRAPH OF PROBED POINT DISPLACEMENT VS. TIME"
+        : state.view === "top" ? "2D PERSPECTIVE OF (X,Y) ∈ [0,1]²" : "3D PERSPECTIVE OF (X,Y) ∈ [0,1]²";
+      panelTitle.textContent = historyView ? "PROBE DISPLACEMENT" : "MEMBRANE DISPLACEMENT";
       surfaceLegend.hidden = historyView;
-      dragHint.hidden = state.view !== "surface";
+      //dragHint.hidden = state.view !== "surface";
       canvas.setAttribute("aria-label", historyView
         ? "Graph of probed point displacement over the full time interval"
         : state.view === "top"
@@ -892,5 +887,6 @@
   new ResizeObserver(resize).observe(canvas);
   window.addEventListener("resize", resize);
   resize();
+  setPlaying(true);
   requestAnimationFrame(animate);
 })();
