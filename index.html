@@ -61,6 +61,14 @@
           <button type="button" data-count="2" aria-pressed="false">2 modes</button>
         </div>
 
+        <div class="mode-example">
+          <div class="mode-example-copy">
+            <strong>Equal-frequency example</strong>
+            <span>Both modes have m² + n² = 50, creating a stationary combined nodal pattern.</span>
+          </div>
+          <button type="button" id="load-mode-example">Load modes (5,5) + (1,7)</button>
+        </div>
+
         <div class="mode-card first" data-mode="0">
           <div class="mode-card-head"><div class="mode-name"><span class="mode-swatch"></span> Mode A</div></div>
           <div class="select-row">
@@ -88,8 +96,8 @@
             <div><span>Period T₂</span><strong id="mode-period-1">0.894 s</strong></div>
           </div>
           <div class="amp-row">
-            <label class="field-label" for="amp-1"><span>Amplitude A₂</span><span class="amplitude-value" id="amp-value-1">+0.65</span></label>
-            <input id="amp-1" data-param="amplitude" type="range" min="-5" max="5" step="0.05" value="0.65" aria-label="Mode B signed amplitude">
+            <label class="field-label" for="amp-1"><span>Amplitude A₂</span><span class="amplitude-value" id="amp-value-1">+1.00</span></label>
+            <input id="amp-1" data-param="amplitude" type="range" min="-5" max="5" step="0.05" value="1" aria-label="Mode B signed amplitude">
           </div>
         </div>
 

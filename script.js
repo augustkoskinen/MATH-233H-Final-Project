@@ -13,7 +13,7 @@
   const probeAmplitude = document.getElementById("probe-amplitude");
   const modes = [
     { m: 1, n: 1, amplitude: 1 },
-    { m: 2, n: 1, amplitude: 0.65 }
+    { m: 2, n: 1, amplitude: 1 }
   ];
   const colors = ["#c4f06a", "#76d8ce"];
   const state = { time: 0, speed: 1, count: 1, view: "surface", yaw: 0.62, pitch: 0.94, probeX: 0.5, probeY: 0.5, windowDuration: 0, windowKind: "PERIOD", playing: false, lastFrame: 0, width: 0, height: 0, dpr: 1 };
@@ -718,18 +718,42 @@
     requestAnimationFrame(animate);
   }
 
-  document.querySelectorAll(".mode-switch button").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.count = Number(button.dataset.count);
-      document.querySelectorAll(".mode-switch button").forEach((item) => {
-        const active = item === button;
-        item.classList.toggle("active", active);
-        item.setAttribute("aria-pressed", String(active));
-      });
-      modeCards[1].hidden = state.count !== 2;
-      updateReadouts();
-      draw();
+  const modeCountButtons = [...document.querySelectorAll(".mode-switch button")];
+  function setModeCount(count) {
+    state.count = count;
+    modeCountButtons.forEach((button) => {
+      const active = Number(button.dataset.count) === count;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
     });
+    modeCards[1].hidden = count !== 2;
+    updateReadouts();
+    draw();
+  }
+  modeCountButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      setModeCount(Number(button.dataset.count));
+    });
+  });
+
+  document.getElementById("load-mode-example").addEventListener("click", () => {
+    const exampleModes = [
+      { m: 5, n: 5, amplitude: 1 },
+      { m: 1, n: 7, amplitude: 1 }
+    ];
+    exampleModes.forEach((example, index) => {
+      Object.assign(modes[index], example);
+      const card = modeCards[index];
+      card.querySelectorAll("select[data-param]").forEach((select) => {
+        select.value = String(example[select.dataset.param]);
+      });
+      const amplitudeSlider = card.querySelector('input[data-param="amplitude"]');
+      amplitudeSlider.value = String(example.amplitude);
+      document.getElementById(`amp-value-${index}`).textContent = signed(example.amplitude);
+      updateRange(amplitudeSlider);
+    });
+    setModeCount(2);
+    updateTime(0);
   });
 
   document.querySelectorAll(".view-toggle button").forEach((button) => {
